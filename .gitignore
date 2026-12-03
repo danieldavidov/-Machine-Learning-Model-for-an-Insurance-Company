@@ -218,3 +218,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Saved GridSearch objects (large; model.pkl is committed instead)
+*.joblib

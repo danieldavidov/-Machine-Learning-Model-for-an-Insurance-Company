@@ -62,7 +62,7 @@ else:
 - `RandomForestRegressor(n_estimators=200, random_state=42)`.
 - `param_grid = {'model__min_samples_leaf': [1, 5, 20, 60, 200, 500]}`.
 - `GridSearchCV` עם `scoring`, ‏`refit='rmse'`, ‏`return_train_score=True`, ‏`n_jobs=-1` (רק שם).
-- גרף אחד עם ציר x לוגריתמי: RMSE אימון, RMSE ב־CV, וקו אופקי של RMSE לחיזוי הממוצע. ערכו הוא סטיית התקן של `y_train`, שעוד לא חושבה. (כ־7,552 היא סטיית התקן של כל `y`, 45,000 השורות, ולא של `y_train`.) תשובות לשאלות א–ד.
+- גרף אחד עם ציר x לוגריתמי: RMSE אימון, RMSE ב־CV, וקו אופקי של RMSE לחיזוי הממוצע. ערכו הוא `np.std(y_fe_train)` (ddof=0, D-18). (כ־7,552 היא סטיית התקן של כל `y`, 45,000 השורות, ולא של `y_train`.) תשובות לשאלות א–ד.
 - `feature_importances_` (impurity-based). התוצאות נשמרות ל־`results_rf.csv`.
 - כדאי לבדוק זמן ריצה קודם עם `n_estimators=50` ו־3 folds. קובץ ה־joblib של RF לא נכנס ל־Git.
 

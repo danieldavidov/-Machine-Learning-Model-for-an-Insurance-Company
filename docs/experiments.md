@@ -112,4 +112,23 @@ clipped = TransformedTargetRegressor(
 ```
 
 ---
-<!-- ניסויים חדשים מכאן והלאה: E-07, E-08, ... -->
+## E-07 Random Forest: בדיקת ה־preprocessor וזמן ריצה (סעיף 5, טכני)
+- **תאריך / מי:** 3.12.2026, אלישיב (מחברת `draft_elyashiv.ipynb`) ו־Claude Code (הרצת בדיקה נפרדת באותה סביבת Anaconda, sklearn 1.5.1, ‏12 ליבות).
+- **הגדרות:** `X_fe = prepare_data(df)`, אותו split (36,000 / 9,000), ‏`cat_cols_fe` (7) / `num_cols_fe` (22). ‏`preprocessor_rf`: מספריות → `SimpleImputer(median, add_indicator=True)`; קטגוריאליות → `SimpleImputer(most_frequent)` → `OneHotEncoder(handle_unknown='ignore')` בלי drop; בלי scaler. ‏`RandomForestRegressor(n_estimators=200, random_state=42)`.
+- **פלט ה־preprocessor על 36,000 שורות האימון:** ‏65 עמודות = 22 מספריות + 5 אינדיקטורים (`prior_claims_5y`, `has_telematics`, `annual_km_estimated`, `claims_rate`, `log_km`) + 38 OneHot. אין NaN אחרי העיבוד. שורה בודדת וקטגוריה לא מוכרת (`country='XX'`) עוברות.
+- **זמן עץ בודד (ליבה אחת, כל האימון):** 10 עצים: ‏leaf=1 ‏4.0 שנ', ‏leaf=500 ‏1.1 שנ'.
+- **ריצה מקורבת** (50 עצים, ‏`KFold(3, shuffle=True, random_state=42)`, ‏`n_jobs=-1`): ‏42 שניות. **לא לדוח**, רק הצצה לצורה:
+
+| leaf | 1 | 5 | 20 | 60 | 200 | 500 |
+|---|---|---|---|---|---|---|
+| Train RMSE | 2,539 | 4,521 | 5,843 | 6,324 | 6,628 | 6,820 |
+| CV RMSE | 6,609 | 6,524 | 6,503 | 6,590 | 6,717 | 6,849 |
+
+## E-08 Random Forest: GridSearch מלא על min_samples_leaf (סעיפים 3.2 + 5)
+- **תאריך / מי:** 3.12.2026, אלישיב.
+- **הגדרות:** `rf_pipeline` (E-07), ‏`param_grid_rf = {'model__min_samples_leaf': [1, 5, 20, 60, 200, 500]}`, ‏`cv` הקבוע (10-fold), ‏`scoring` הקבוע (rmse, mae, r2), ‏`refit='rmse'`, ‏`return_train_score=True`, ‏`n_jobs=-1` רק ב־GridSearchCV. נשמר ל־`rf_search.joblib` (‏23.5MB, לא ב־Git).
+- **תוצאות:** זמן ריצה 8.3 דקות. ‏`best_params_` לפי ממוצע CV RMSE: **`min_samples_leaf=20`**.
+- **עוד חסר:** טבלת התוצאות המלאה (train/CV, ממוצע, std, חציון לכל leaf) וה־baseline `np.std(y_fe_train)`. ייכנסו כאן אחרי הרצת תא 18.
+
+---
+<!-- ניסויים חדשים מכאן והלאה: E-09, E-10, ... -->

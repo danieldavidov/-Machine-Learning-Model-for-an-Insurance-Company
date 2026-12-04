@@ -182,3 +182,4 @@ def prepare_data(df):
   - L04: רגרסיה פולינומית, overfitting, held-out, CV ו־GridSearchCV.
   - L05: עצים ו־Random Forest, ‏ColumnTransformer, ‏OOB ו־feature importance.
   - L06: סיווג, accuracy/precision/recall/F1, ‏ROC ו־PR, concept drift, **data leakage ו־Pipelines**. רלוונטי לסעיף 6.5 (precision/recall לנהג יקר) ולסעיף ה־leakage בדוח.
+  - `lecture_summaries.md`: סיכומי AI של הקלטות הרצאות 1–7 (הרצאה 7: KNN, אין לה מצגת). מה שנאמר בכיתה ולא בהכרח בשקף. עזר בלבד; לפני ציטוט לוודא מול השקף.

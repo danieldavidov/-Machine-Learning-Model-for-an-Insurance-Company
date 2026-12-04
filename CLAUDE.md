@@ -26,7 +26,7 @@
 | `docs/open_questions.md` | החלטות פתוחות, שאלות לא מוכרעות וסיכונים |
 | `docs/conventions.md` | שמות משתנים, קוד Pipeline, GridSearch ו־prepare_data, סביבה |
 | `docs/ai_usage_log.md` | יומן שימוש ב־AI (חובה בנספח הדוח) |
-| `course/` | ההנחיות (PDF), מילון העמודות ומצגות הקורס L01–L06 |
+| `course/` | ההנחיות (PDF), מילון העמודות ומצגות הקורס L01–L06; `lecture_summaries.md`: סיכומי AI של הרצאות 1–7 (עזר בלבד; המצגות קובעות) |
 
 ## כללים שאסור לשבור
 - **Leakage:** אסור להשתמש ב־`current_premium`, `claim_count`, `at_fault`, `days_to_settlement`, `police_report_filed`, וגם לא בפיצ'ר שנגזר מהם. `customer_id_hash` ו־`agent_code` מוסרים גם הם (נימוקים ב־decisions.md, החלטה D-01).

@@ -162,7 +162,41 @@ clipped = TransformedTargetRegressor(
 
   (מודגש = המדד המרכזי לפי D-13.) לעומת EN עם פיצ'רים (E-05): ‏RMSE חציון 6,725.7, ‏MAE ‏3,732.1, ‏R² ‏0.212. השוואה רשמית fold מול fold בין המודלים עוד לא נעשתה.
 - **impurity importance** (`rf_search.best_estimator_`, leaf=20 אומת בהדפסה), 15 הראשונים: `country_US` 0.147, `log_vehicle_value` 0.114, `vehicle_value` 0.111, `claims_rate` 0.102, `no_claims_years` 0.059, `engine_hp` 0.055, `driver_age` 0.045, `region_density` 0.040, `license_to_age_ratio` 0.039, `license_years` 0.032, `winter_severity` 0.023, `pct_intercity` 0.023, `log_km` 0.023, `prior_claims_5y` 0.022, `annual_km_estimated` 0.021. שווי הרכב מופיע פעמיים (לעץ log הוא אותו מידע), ולכן החשיבות מתחלקת ביניהם (יחד כ־0.225). אותו דבר בק"מ.
-- **permutation importance (D-21):** הקוד ניתן ועוד לא הורץ.
+- **permutation importance (D-21)** (הורץ 10.12.2026, אלישיב, במחברת הראשית; זמן ריצה 1.2 דקות; נשמר ל־`perm_rf.joblib`). העלייה ב־RMSE (₪) כשמערבבים עמודה מקורית, 15 הראשונות לפי `perm_val`:
+
+| עמודה | perm_val | perm_val_std | perm_train |
+|---|---|---|---|
+| country | 316 | 47 | 728 |
+| claims_rate | 204 | 12 | 375 |
+| vehicle_value | 186 | 10 | 497 |
+| log_vehicle_value | 184 | 10 | 509 |
+| no_claims_years | 104 | 12 | 287 |
+| engine_hp | 44 | 2 | 168 |
+| usage_type | 32 | 3 | 90 |
+| annual_km_estimated | 28 | 5 | 102 |
+| pct_intercity | 26 | 3 | 76 |
+| log_km | 26 | 4 | 111 |
+| driver_age | 25 | 7 | 117 |
+| region_density | 19 | 6 | 113 |
+| violations_3y | 18 | 7 | 54 |
+| vehicle_type | 16 | 1 | 48 |
+| license_years | 14 | 7 | 76 |
+
+  - **פרשנות:** חמשת הראשונים זהים ל־impurity (מדינה, שיעור תביעות, שווי רכב פעמיים, שנים בלי תביעות); כל השאר מתחת ל־50 ₪. `perm_train` גבוה יותר בכל השורות (שינון). היחס train/val נמוך ב־`claims_rate` (פי 1.8) וב־`country` (פי 2.3), וגבוה בפיצ'רים רציפים: `region_density` פי 6, `license_years` פי 5.4, `driver_age` פי 4.7, `log_km` פי 4.3. כלומר רוב השינון עובר דרך פיצ'רים רציפים. שווי הרכב וה־log שלו מקבלים כל אחד כ־185: גם ב־permutation פיצ'רים כפולים נראים שניהם חשובים, אף שכנראה אחד יכול להחליף את השני.
+
+## E-10 השוואת כל המודלים: EN (בסיס, פיצ'רים, final) מול RF (סעיפים 3.3–3.4, הכנה לסעיף 6)
+- **תאריך / מי:** 10.12.2026, אלישיב, במחברת הראשית (סוף פרק 9). ה־EN נטען מקבצי ה־joblib של דניאל (`en_search_base`, `en_search_fe`, `en_search_final`); נשמר ל־`results_all_models.csv` (לא ב־Git).
+- **הגדרות:** אותו split ואותו `cv` (10-fold) לכל המודלים. "EN final" = EN עם PolynomialFeatures וחיתוך תחזיות ב־0 (פרק 8 של דניאל; ההגדרות המלאות במחברת, עוד לא תועדו כאן). RF = leaf=20.
+
+| מודל | RMSE ממוצע | RMSE std | **RMSE חציון** | **MAE ממוצע** | MAE std | MAE חציון | **R² ממוצע** | R² std | R² חציון |
+|---|---|---|---|---|---|---|---|---|---|
+| EN baseline | 6,707.0 | 491.9 | 6,801.7 | 3,750.9 | 75.7 | 3,762.6 | 0.191 | 0.014 | 0.187 |
+| EN + features | 6,619.5 | 484.8 | 6,725.7 | 3,732.1 | 75.8 | 3,742.3 | 0.212 | 0.016 | 0.206 |
+| EN final (poly + clip) | 6,491.3 | 475.8 | 6,610.6 | 3,460.0 | 88.4 | 3,483.5 | 0.242 | 0.022 | 0.249 |
+| RF (leaf=20) | 6,451.5 | 469.6 | 6,537.4 | 3,435.2 | 81.5 | 3,423.4 | 0.251 | 0.026 | 0.238 |
+
+- **fold מול fold, RF מול EN final** (`results_final` / `best_final` מול `rmse_folds` / `mae_folds` של RF): RF עדיף ב־**7/10** folds ב־RMSE (הפרש ממוצע EN − RF = **40 ₪**) וב־**7/10** ב־MAE (**25 ₪**).
+- **פרשנות:** RF הטוב ביותר בכל שלושת המדדים המרכזיים, אבל היתרון על EN final קטן ולא חד (בין 5/10 של leaf 5 מול 20 ל־10/10 של 20 מול 60). הקפיצה של EN final היא בעיקר ב־MAE (3,732 → 3,460), כנראה בזכות החיתוך ב־0 (רוב הנהגים עולים 0).
 
 ---
-<!-- ניסויים חדשים מכאן והלאה: E-10, E-11, ... -->
+<!-- ניסויים חדשים מכאן והלאה: E-11, E-12, ... -->

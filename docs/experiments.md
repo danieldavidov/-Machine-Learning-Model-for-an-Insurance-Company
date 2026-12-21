@@ -162,7 +162,7 @@ clipped = TransformedTargetRegressor(
 
   (מודגש = המדד המרכזי לפי D-13.) לעומת EN עם פיצ'רים (E-05): ‏RMSE חציון 6,725.7, ‏MAE ‏3,732.1, ‏R² ‏0.212. השוואה רשמית fold מול fold בין המודלים עוד לא נעשתה.
 - **impurity importance** (`rf_search.best_estimator_`, leaf=20 אומת בהדפסה), 15 הראשונים: `country_US` 0.147, `log_vehicle_value` 0.114, `vehicle_value` 0.111, `claims_rate` 0.102, `no_claims_years` 0.059, `engine_hp` 0.055, `driver_age` 0.045, `region_density` 0.040, `license_to_age_ratio` 0.039, `license_years` 0.032, `winter_severity` 0.023, `pct_intercity` 0.023, `log_km` 0.023, `prior_claims_5y` 0.022, `annual_km_estimated` 0.021. שווי הרכב מופיע פעמיים (לעץ log הוא אותו מידע), ולכן החשיבות מתחלקת ביניהם (יחד כ־0.225). אותו דבר בק"מ.
-- **permutation importance (D-21)** (הורץ 10.12.2026, אלישיב, במחברת הראשית; זמן ריצה 1.2 דקות; נשמר ל־`perm_rf.joblib`). העלייה ב־RMSE (₪) כשמערבבים עמודה מקורית, 15 הראשונות לפי `perm_val`:
+- **permutation importance (D-21; הוסר מהמחברת ב־14.12.2026, D-26: לתיעוד בלבד)** (הורץ 10.12.2026, אלישיב, במחברת הראשית; זמן ריצה 1.2 דקות; נשמר ל־`perm_rf.joblib`). העלייה ב־RMSE (₪) כשמערבבים עמודה מקורית, 15 הראשונות לפי `perm_val`:
 
 | עמודה | perm_val | perm_val_std | perm_train |
 |---|---|---|---|

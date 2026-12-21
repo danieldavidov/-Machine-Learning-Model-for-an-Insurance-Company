@@ -26,7 +26,7 @@ https://github.com/danieldavidov/-Machine-Learning-Model-for-an-Insurance-Compan
 | `en_search_base.joblib`, `en_search_fe.joblib`, `en_search_final.joblib`, `rf_search.joblib`, `cv_predictions.csv` | תוצאות מוכנות של ההרצות הכבדות (ראו "דגלי הרצה") |
 | `README.md` | הקובץ הזה |
 
-> **TODO:** לוודא שכל הקבצים בטבלה נמצאים בתיקייה הראשית של הריפו, ליד המחברת. כרגע `model.pkl`, קבצי ה־joblib ו־`cv_predictions.csv` נמצאים בתוך תיקייה נוספת.
+> **TODO (דניאל):** להעביר את `model.pkl`, ארבעת קבצי ה־joblib ו־`cv_predictions.csv` מ־`תיקיית הקצבים של המולדים/` לתיקייה הראשית, ליד המחברת. **לפני כן:** (1) למחוק מ־`.gitignore` את השורה `*.joblib` (והערה שמעליה), אחרת Git לא יראה את קבצי ה־joblib בתיקייה הראשית; (2) להוציא מהתיקייה הראשית את העותקים המקומיים שלך של אותם קבצים (לגיבוי מחוץ לפרויקט), אחרת יהיו התנגשויות. את `perm_rf.joblib` למחוק (כבר לא בשימוש), ואחר כך למחוק את התיקייה הריקה.
 
 ### מבנה המחברת
 

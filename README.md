@@ -1,47 +1,102 @@
-# Predicting Annual Claim Costs in Car Insurance
+<div dir="rtl">
 
-> **TODO (draft):** lines marked TODO are open points. Delete every TODO line before submission.
+# חיזוי עלות תביעות שנתית בביטוח רכב
 
-An end-to-end machine learning project that predicts `annual_claim_cost` (in ₪) for a car insurance driver in the coming policy year. The model uses **only information known before the contract is signed**, so it can be used for pricing.
+> **TODO (טיוטה):** שורות שמתחילות ב־TODO הן נקודות פתוחות. יש למחוק את כולן לפני ההגשה.
 
-Final project, Machine Learning course (lecturer: Chen Hajaj). Team: Daniel Davidov, Elyashiv Suner.
+פרויקט Machine Learning מקצה לקצה, שחוזה את `annual_claim_cost` (בש"ח) של נהג בשנת הפוליסה הקרובה. המודל משתמש **רק במידע שידוע לפני חתימת החוזה**, ולכן אפשר להשתמש בו לתמחור.
 
-## Repository Contents
+עבודת סיכום בקורס Machine Learning (מרצה: חן חג'ג'). מגישים: דניאל דוידוב, אלישיב סונר.
 
-| File | Description |
+## הריפו ב־GitHub
+
+https://github.com/danieldavidov/-Machine-Learning-Model-for-an-Insurance-Company
+
+העבודה נבנתה בריפו הזה לאורך כל הפרויקט, ובהיסטוריית ה־commits אפשר לראות את ההתקדמות שלב אחרי שלב: ניקוי הדאטה וחקירה, `prepare_data`, מודלי ה־Elastic Net, ה־Random Forest ועקומת המורכבות, שמירת המודל והבדיקה על ה־test, ניתוח השגיאות וניתוח ההוגנות.
+
+### הקבצים בריפו
+
+| קובץ | תיאור |
 |---|---|
-| `notebook.ipynb` | Full code: data cleaning, `prepare_data`, feature engineering, Elastic Net and Random Forest, 10-fold CV, complexity curve, error analysis and fairness analysis, with Markdown explanations |
-| `model.pkl` | The trained Elastic Net model (scikit-learn pipeline, saved with pickle) |
-| `dataset_class.csv` | The training data: 45,000 drivers × 30 columns |
-| `requirements.txt` | Python libraries with exact versions |
-| `report.pdf` | The project report |
+| `Machine Learning Model for an Insurance Company.ipynb` | המחברת הראשית: כל הקוד, עם הסברים ב־Markdown (פירוט הפרקים בטבלה הבאה) |
+| `model.pkl` | מודל ה־Elastic Net המאומן (Pipeline של scikit-learn, נשמר עם pickle) |
+| `dataset_class.csv` | דאטה האימון: 45,000 נהגים × 30 עמודות |
+| `requirements.txt` | הספריות והגרסאות המדויקות |
+| `report.pdf` | הדוח |
+| `en_search_base.joblib`, `en_search_fe.joblib`, `en_search_final.joblib`, `rf_search.joblib`, `cv_predictions.csv` | תוצאות מוכנות של ההרצות הכבדות (ראו "דגלי הרצה") |
+| `README.md` | הקובץ הזה |
 
-> **TODO:** the notebook is currently named `Machine Learning Model for an Insurance Company.ipynb`, and the guidelines expect `notebook.ipynb`. Rename it or update this table.
-> **TODO:** `model.pkl` is currently inside the folder `תיקיית הקצבים של המולדים/`. Move it next to the notebook.
-> **TODO:** the guidelines call the data file `dataset.csv`; ours is `dataset_class.csv`. Decide which name to use (the notebook reads it in its first code cell).
+> **TODO:** לוודא שכל הקבצים בטבלה נמצאים בתיקייה הראשית של הריפו, ליד המחברת. כרגע `model.pkl`, קבצי ה־joblib ו־`cv_predictions.csv` נמצאים בתוך תיקייה נוספת.
 
-## Installation
+### מבנה המחברת
 
-Requires **Python 3.10 or later**.
+| פרק | תוכן | סעיף בהנחיות |
+|---|---|---|
+| 1 | טעינת הדאטה, סקירה ראשונית וזיהוי רעשים וחריגות | – |
+| 2 | הסרת עמודות שגורמות ל־leakage וניקוי רעשים | 2.2 |
+| 3 | חקירת הדאטה, מודל ליניארי לפי גיל ואסטרטגיה לפי עשורים | 2.3–2.4 |
+| 4 | הנדסת 7 פיצ'רים חדשים | 4 |
+| 5 | הפונקציה `prepare_data` ותא בדיקה שלה | 3.1 |
+| 6 | Elastic Net בסיסי: Pipeline, ‏10-fold CV וכיוונון `alpha` ו־`l1_ratio` | 3.2–3.3 |
+| 7 | Elastic Net עם הפיצ'רים המהונדסים | 3.2–3.3, 4 |
+| 8 | ה־Elastic Net הסופי: פולינום, חיתוך תחזיות שליליות, משוואת המודל והשפעת הגיל | 3.2–3.4 |
+| 9 | Random Forest: עקומת מורכבות, מדדים, חשיבות פיצ'רים והשוואת כל המודלים | 3.2–3.3, 5 |
+| 10 | שמירת `model.pkl` ובדיקה חד־פעמית של שני המודלים על ה־test | 8 |
+| 11 | ניתוח שגיאות וסימון נהגים יקרים | 6 |
+| 12 | ניתוח הוגנות | 7 |
+
+## דרישות והתקנה
+
+נדרש **Python 3.10 ומעלה** (העבודה נעשתה ב־Python 3.12.7). כל הספריות שבהן השתמשנו, עם הגרסאות המדויקות, נמצאות בקובץ `requirements.txt`.
+
+התקנה של כולן בפקודה אחת:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-`model.pkl` was saved with scikit-learn 1.5.1. Loading it with a different scikit-learn version may fail, so please use the versions in `requirements.txt`.
+`model.pkl` נשמר עם scikit-learn 1.5.1. טעינה עם גרסה אחרת עלולה להיכשל, ולכן מומלץ להתקין בדיוק את הגרסאות שבקובץ.
 
-## How to Run
+> **TODO (דניאל):** הגרסאות ב־`requirements.txt` נלקחו מהסביבה של אלישיב. ב־`model.pkl` שלך כבר אומתו scikit-learn 1.5.1 ו־numpy 1.x. להריץ אצלך `import pandas, numpy, sklearn, matplotlib, scipy, joblib; print(pandas.__version__, numpy.__version__, sklearn.__version__, matplotlib.__version__, scipy.__version__, joblib.__version__)`, ולבקש מ־Claude להשוות את הפלט ל־`requirements.txt`. אם יש הבדל, להחליט ביחד איזו סביבה נכנסת לקובץ (העיקר שהמחברת רצה בה מההתחלה עד הסוף).
 
-1. Place `dataset_class.csv` in the same folder as the notebook.
-2. Open the notebook in Jupyter and run **Kernel → Restart & Run All**.
+## הרצת המחברת
 
-The notebook runs end-to-end with `random_state=42` everywhere, so the results are reproducible. The grid searches take several minutes (the Random Forest search alone takes about 8 minutes on a 12-core laptop).
+1. **קובץ הדאטה** צריך להיקרא `dataset_class.csv` ולהיות באותה תיקייה שבה נמצאת המחברת. אם הקובץ נקרא בשם אחר, יש לשנות את השם בשורת הקריאה (`pd.read_csv('dataset_class.csv')`) בתא הקוד הראשון של פרק 1.
+2. לפתוח את המחברת ב־Jupyter ולהריץ **Kernel → Restart & Run All**.
 
-> **TODO:** set all `RUN_...` flags to `True` before submission, so the notebook trains everything from scratch and does not depend on local `.joblib` files. Then measure the full run time and write it here.
+בכל מקום רלוונטי מוגדר `random_state=42`, ולכן התוצאות זהות בכל הרצה.
 
-## Using the Model on New Drivers
+### דגלי הרצה
 
-The test chain is: raw CSV → `prepare_data` → `model.predict`. `prepare_data` is defined in the notebook (chapter 5); run that cell first, then:
+בחמישה תאים כבדים יש דגל בתחילת התא. בגרסה המוגשת כל הדגלים על `True`, כלומר המחברת מאמנת הכול מאפס ולא צריכה שום קובץ נוסף.
+
+| פרק | דגל | מה התא עושה | הקובץ שנטען כשהדגל על `False` |
+|---|---|---|---|
+| 6 | `RUN_SEARCH_BASE` | GridSearch ל־Elastic Net בסיסי | `en_search_base.joblib` |
+| 7 | `RUN_SEARCH_FE` | GridSearch ל־Elastic Net עם הפיצ'רים המהונדסים | `en_search_fe.joblib` |
+| 8 | `RUN_SEARCH_FINAL` | GridSearch למודל ה־Elastic Net הסופי | `en_search_final.joblib` |
+| 9 | `RUN_SEARCH_RF` | GridSearch ל־Random Forest (עקומת המורכבות) | `rf_search.joblib` |
+| 11 | `RUN_CV_PRED` | תחזיות CV לשני המודלים הסופיים | `cv_predictions.csv` |
+
+כדי לחסוך זמן ריצה אפשר לשנות דגל ל־`False`, ואז התא טוען את התוצאות מהקובץ במקום לחשב אותן. הקובץ חייב להיות באותה תיקייה שבה נמצאת המחברת, בלי תיקייה נוספת. התוצאות זהות בשתי הדרכים.
+
+**המלצה:** לשנות ל־`False` לפחות את הדגלים של פרקים 6 ו־7. אלה מודלי ביניים (ניסיונות קודמים של Elastic Net) שלא משמשים בהמשך העבודה, אלא רק להשוואה.
+
+> **TODO:** למדוד את זמן הריצה המלא כשכל הדגלים על `True`, ולכתוב אותו כאן. (החיפוש של ה־Random Forest לבדו לקח כ־8 דקות.)
+
+## הרצת המודל על דאטה של test
+
+שרשרת הבדיקה: `df_test = pd.read_csv(...)` ← `X = prepare_data(df_test)` ← `y_pred = model.predict(X)`.
+
+### שלב 1: הפונקציה `prepare_data`
+
+מעתיקים את **כל** התא של הפונקציה מפרק 5 במחברת, כולל שורות ה־import שבראש התא (`numpy`, `pandas`), ומריצים אותו.
+
+הפונקציה מקבלת DataFrame גולמי ומחזירה DataFrame מעובד. היא דטרמיניסטית ולא לומדת כלום מהדאטה: היא מסירה את העמודות שלא נכנסות למודל, מתקנת ערכים לא תקינים (הופכת אותם ל־`NaN`), מאחדת כתיב לא אחיד, ובונה את 7 הפיצ'רים המהונדסים. היא לא מוחקת שורות, ועובדת גם על שורה בודדת וגם על קובץ בלי עמודת המטרה. כל מה שלומד מהדאטה (מילוי ערכים חסרים, תקנון, One-Hot) קורה בתוך ה־Pipeline ששמור ב־`model.pkl`.
+
+### שלב 2: טעינת `model.pkl` וחיזוי
+
+`model.pkl` צריך להיות באותה תיקייה שממנה מריצים את הקוד.
 
 ```python
 import pickle
@@ -50,38 +105,39 @@ import pandas as pd
 with open('model.pkl', 'rb') as f:
     model = pickle.load(f)
 
-df_test = pd.read_csv('new_drivers.csv')   # same columns as the dataset, without annual_claim_cost
+df_test = pd.read_csv('test.csv')   # אותן עמודות כמו בדאטה, בלי annual_claim_cost
 X = prepare_data(df_test)
 y_pred = model.predict(X)
 ```
 
-`prepare_data(df)` takes a raw DataFrame and returns a processed one. It is deterministic and learns nothing from the data: it fixes invalid values (turning them into `NaN`), unifies inconsistent spellings, and builds the engineered features. It never drops rows, and it works both on a single row and on a file without the target column. Everything that learns from the data (filling missing values, scaling, one-hot encoding) happens inside the scikit-learn pipeline.
+- `test.csv` הוא שם לדוגמה: מחליפים אותו בשם הקובץ של נהגי ה־test.
+- `y_pred` הוא מערך עם תחזית אחת בש"ח לכל נהג, באותו סדר כמו השורות בקובץ. אין בו ערכים שליליים, כי המודל חותך תחזיות שליליות ל־0.
+- אפשר לחזות גם לנהג בודד, למשל `model.predict(prepare_data(df_test.iloc[[0]]))`.
 
-> **TODO:** decide whether the lecturer should copy `prepare_data` from the notebook, or whether we also provide it in a separate `.py` file.
+## תיאור המודל
 
-## Model Description
+**מניעת Data Leakage.** הוסרו כל העמודות שידועות רק אחרי תחילת הפוליסה (`current_premium`, `claim_count`, `at_fault`, `days_to_settlement`, `police_report_filed`), וגם המזהים `customer_id_hash` ו־`agent_code`. כל שלב שלומד מהדאטה נמצא בתוך ה־Pipeline, ולכן הוא מתאמן רק על ה־folds של האימון.
 
-**Preventing data leakage.** We removed every column that is only known after the policy starts (`current_premium`, `claim_count`, `at_fault`, `days_to_settlement`, `police_report_filed`), plus the identifiers `customer_id_hash` and `agent_code`. Every step that learns from the data runs inside the pipeline, so it is fitted only on the training folds.
+**הערכה.** חלוקה קבועה של 80/20 ל־train/test (`random_state=42`). כל הכיוונונים נעשו ב־10-fold CV על ה־80%. ה־20% נבדקו פעם אחת בלבד, בסוף, לשני המודלים יחד.
 
-**Evaluation.** A fixed 80/20 train/test split (`random_state=42`). All tuning was done with 10-fold cross-validation on the 80%. The 20% test set was used once, at the end, for both models together.
+**7 פיצ'רים מהונדסים:** `license_to_age_ratio`, `log_vehicle_value`, `age_group`, `new_driver`, `young_sports`, `claims_rate`, `log_km`.
 
-**Engineered features (7):** `license_to_age_ratio`, `log_vehicle_value`, `age_group`, `new_driver`, `young_sports`, `claims_rate`, `log_km`.
+**Elastic Net (המודל המוגש, `model.pkl`).** ‏Elastic Net (‏`alpha=0.001`, ‏`l1_ratio=1.0`) עם 7 פיצ'רים מהונדסים, פולינום בדרגה 2 על 4 עמודות (`driver_age`, `annual_km_estimated`, `vehicle_value`, `prior_claims_5y`), וחיתוך תחזיות שליליות ל־0 (עלות תביעה לא יכולה להיות שלילית). בתוך ה־Pipeline: מילוי ערכים חסרים (חציון לעמודות מספריות, עם עמודת אינדיקטור שמסמנת שהערך חסר; הערך השכיח לעמודות קטגוריאליות), תקנון ו־One-Hot.
+CV RMSE: ‏6,491. ‏Test RMSE: ‏6,825. ‏R²: ‏0.242 ב־CV מול 0.243 ב־test.
 
-**Elastic Net (the submitted model, `model.pkl`).**
-- Numeric features: median imputation with missing-value indicators, then standardization.
-- Categorical features: most-frequent imputation, then one-hot encoding.
-- Degree-2 polynomial features for `driver_age`, `annual_km_estimated`, `vehicle_value` and `prior_claims_5y`.
-- Predictions are clipped at 0, because a claim cost cannot be negative.
-- Chosen by grid search: `alpha=0.001`, `l1_ratio=1.0`.
+> **TODO (שאלה לדניאל):** ‏`l1_ratio=1.0` אומר שבפועל זו רגולריזציית L1 בלבד (כמו Lasso). להוסיף על זה משפט, כדי שהמרצה לא ישאל "למה לא Lasso"? בנוסף, `alpha=0.001` הוא הערך הקטן ביותר ברשת החיפוש, כדאי להיות מוכנים להסביר את זה בהגנה.
 
-**Random Forest (for comparison).** Same preprocessing without scaling; `min_samples_leaf=20`, chosen from a complexity curve over {1, 5, 20, 60, 200, 500}.
+**Random Forest (להשוואה).** ‏Random Forest עם 200 עצים ו־`min_samples_leaf=20`, שנבחר מעקומת מורכבות על הערכים {1, 5, 20, 60, 200, 500}. אותם פיצ'רים, אותה חלוקה ואותו CV כמו ב־Elastic Net. בתוך ה־Pipeline: אותו מילוי ערכים חסרים ו־One-Hot, בלי תקנון ובלי פולינום (עץ מפצל לפי סף, ולכן הסקאלה לא משנה לו).
+CV RMSE: ‏6,451. ‏Test RMSE: ‏6,723. ‏R²: ‏0.251 ב־CV מול 0.266 ב־test.
 
-**Results**
+ה־Random Forest מעט טוב יותר, אבל לפי ההנחיות מגישים את ה־Elastic Net כ־`model.pkl`.
 
-| Model | CV RMSE | Test RMSE | CV MAE | Test MAE | CV R² | Test R² |
+| מודל | CV RMSE | Test RMSE | CV MAE | Test MAE | CV R² | Test R² |
 |---|---|---|---|---|---|---|
-| Elastic Net (final) | 6,491 | 6,825 | 3,460 | 3,593 | 0.242 | 0.243 |
+| Elastic Net (סופי) | 6,491 | 6,825 | 3,460 | 3,593 | 0.242 | 0.243 |
 | Random Forest (leaf=20) | 6,451 | 6,723 | 3,435 | 3,554 | 0.251 | 0.266 |
-| Baseline (train mean) | – | 7,848 | – | 4,282 | – | 0.000 |
+| Baseline (ממוצע האימון) | – | 7,848 | – | 4,282 | – | 0.000 |
 
-The Random Forest is slightly better, but the assignment requires submitting the Elastic Net as `model.pkl`. The test RMSE is higher than the CV RMSE because the test set has a wider spread of costs (standard deviation 7,846 vs. 7,476 ₪); the R² values, which account for that spread, are almost identical.
+ה־RMSE ב־test גבוה מעט מה־CV, כי בסט ה־test העלויות מפוזרות יותר (סטיית תקן 7,846 מול 7,476 ש"ח). ה־R², שמתחשב בפיזור הזה, כמעט זהה, כלומר המודלים מכלילים היטב לנהגים חדשים.
+
+</div>

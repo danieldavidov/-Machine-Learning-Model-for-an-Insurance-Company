@@ -2,15 +2,13 @@
 
 # חיזוי עלות תביעות שנתית בביטוח רכב
 
-> **TODO (טיוטה):** שורות שמתחילות ב־TODO הן נקודות פתוחות. יש למחוק את כולן לפני ההגשה.
-
 פרויקט Machine Learning מקצה לקצה, שחוזה את `annual_claim_cost` (בש"ח) של נהג בשנת הפוליסה הקרובה. המודל משתמש **רק במידע שידוע לפני חתימת החוזה**, ולכן אפשר להשתמש בו לתמחור.
 
 עבודת סיכום בקורס Machine Learning (מרצה: חן חג'ג'). מגישים: דניאל דוידוב, אלישיב סונר.
 
 ## הריפו ב־GitHub
 
-https://github.com/danieldavidov/-Machine-Learning-Model-for-an-Insurance-Company
+הקישור לריפו: https://github.com/danieldavidov/-Machine-Learning-Model-for-an-Insurance-Company
 
 העבודה נבנתה בריפו הזה לאורך כל הפרויקט, ובהיסטוריית ה־commits אפשר לראות את ההתקדמות שלב אחרי שלב: ניקוי הדאטה וחקירה, `prepare_data`, מודלי ה־Elastic Net, ה־Random Forest ועקומת המורכבות, שמירת המודל והבדיקה על ה־test, ניתוח השגיאות וניתוח ההוגנות.
 
@@ -26,7 +24,7 @@ https://github.com/danieldavidov/-Machine-Learning-Model-for-an-Insurance-Compan
 | `en_search_base.joblib`, `en_search_fe.joblib`, `en_search_final.joblib`, `rf_search.joblib`, `cv_predictions.csv` | תוצאות מוכנות של ההרצות הכבדות (ראו "דגלי הרצה") |
 | `README.md` | הקובץ הזה |
 
-> **TODO (דניאל):** להעביר את `model.pkl`, ארבעת קבצי ה־joblib ו־`cv_predictions.csv` מ־`תיקיית הקצבים של המולדים/` לתיקייה הראשית, ליד המחברת. **לפני כן:** (1) למחוק מ־`.gitignore` את השורה `*.joblib` (והערה שמעליה), אחרת Git לא יראה את קבצי ה־joblib בתיקייה הראשית; (2) להוציא מהתיקייה הראשית את העותקים המקומיים שלך של אותם קבצים (לגיבוי מחוץ לפרויקט), אחרת יהיו התנגשויות. את `perm_rf.joblib` למחוק (כבר לא בשימוש), ואחר כך למחוק את התיקייה הריקה.
+**חשוב:** בריפו, הקבצים `model.pkl`, ‏`cv_predictions.csv` וקבצי ה־joblib נמצאים בתיקייה "תיקיית הקבצים של המודלים". לפני ההרצה יש להעתיק אותם מהתיקייה אל התיקייה שבה נמצאת המחברת, כלומר את הקבצים עצמם, בלי התיקייה.
 
 ### מבנה המחברת
 
@@ -37,10 +35,10 @@ https://github.com/danieldavidov/-Machine-Learning-Model-for-an-Insurance-Compan
 | 3 | חקירת הדאטה, מודל ליניארי לפי גיל ואסטרטגיה לפי עשורים | 2.3–2.4 |
 | 4 | הנדסת 7 פיצ'רים חדשים | 4 |
 | 5 | הפונקציה `prepare_data` ותא בדיקה שלה | 3.1 |
-| 6 | Elastic Net בסיסי: Pipeline, ‏10-fold CV וכיוונון `alpha` ו־`l1_ratio` | 3.2–3.3 |
-| 7 | Elastic Net עם הפיצ'רים המהונדסים | 3.2–3.3, 4 |
-| 8 | ה־Elastic Net הסופי: פולינום, חיתוך תחזיות שליליות, משוואת המודל והשפעת הגיל | 3.2–3.4 |
-| 9 | Random Forest: עקומת מורכבות, מדדים, חשיבות פיצ'רים והשוואת כל המודלים | 3.2–3.3, 5 |
+| 6 | מודל Elastic Net בסיסי: Pipeline, ‏10-fold CV וכיוונון `alpha` ו־`l1_ratio` | 3.2–3.3 |
+| 7 | מודל Elastic Net עם הפיצ'רים המהונדסים | 3.2–3.3, 4 |
+| 8 | מודל ה־Elastic Net הסופי: פולינום, חיתוך תחזיות שליליות, משוואת המודל והשפעת הגיל | 3.2–3.4 |
+| 9 | מודל Random Forest: עקומת מורכבות, מדדים, חשיבות פיצ'רים והשוואת כל המודלים | 3.2–3.3, 5 |
 | 10 | שמירת `model.pkl` ובדיקה חד־פעמית של שני המודלים על ה־test | 8 |
 | 11 | ניתוח שגיאות וסימון נהגים יקרים | 6 |
 | 12 | ניתוח הוגנות | 7 |
@@ -55,9 +53,7 @@ https://github.com/danieldavidov/-Machine-Learning-Model-for-an-Insurance-Compan
 pip install -r requirements.txt
 ```
 
-`model.pkl` נשמר עם scikit-learn 1.5.1. טעינה עם גרסה אחרת עלולה להיכשל, ולכן מומלץ להתקין בדיוק את הגרסאות שבקובץ.
-
-> **TODO (דניאל):** הגרסאות ב־`requirements.txt` נלקחו מהסביבה של אלישיב. ב־`model.pkl` שלך כבר אומתו scikit-learn 1.5.1 ו־numpy 1.x. להריץ אצלך `import pandas, numpy, sklearn, matplotlib, scipy, joblib; print(pandas.__version__, numpy.__version__, sklearn.__version__, matplotlib.__version__, scipy.__version__, joblib.__version__)`, ולבקש מ־Claude להשוות את הפלט ל־`requirements.txt`. אם יש הבדל, להחליט ביחד איזו סביבה נכנסת לקובץ (העיקר שהמחברת רצה בה מההתחלה עד הסוף).
+הקובץ `model.pkl` נשמר עם scikit-learn 1.5.1. טעינה עם גרסה אחרת עלולה להיכשל, ולכן מומלץ להתקין בדיוק את הגרסאות שבקובץ.
 
 ## הרצת המחברת
 
@@ -72,17 +68,17 @@ pip install -r requirements.txt
 
 | פרק | דגל | מה התא עושה | הקובץ שנטען כשהדגל על `False` |
 |---|---|---|---|
-| 6 | `RUN_SEARCH_BASE` | GridSearch ל־Elastic Net בסיסי | `en_search_base.joblib` |
-| 7 | `RUN_SEARCH_FE` | GridSearch ל־Elastic Net עם הפיצ'רים המהונדסים | `en_search_fe.joblib` |
-| 8 | `RUN_SEARCH_FINAL` | GridSearch למודל ה־Elastic Net הסופי | `en_search_final.joblib` |
-| 9 | `RUN_SEARCH_RF` | GridSearch ל־Random Forest (עקומת המורכבות) | `rf_search.joblib` |
+| 6 | `RUN_SEARCH_BASE` | חיפוש GridSearch ל־Elastic Net בסיסי | `en_search_base.joblib` |
+| 7 | `RUN_SEARCH_FE` | חיפוש GridSearch ל־Elastic Net עם הפיצ'רים המהונדסים | `en_search_fe.joblib` |
+| 8 | `RUN_SEARCH_FINAL` | חיפוש GridSearch למודל ה־Elastic Net הסופי | `en_search_final.joblib` |
+| 9 | `RUN_SEARCH_RF` | חיפוש GridSearch ל־Random Forest (עקומת המורכבות) | `rf_search.joblib` |
 | 11 | `RUN_CV_PRED` | תחזיות CV לשני המודלים הסופיים | `cv_predictions.csv` |
 
-כדי לחסוך זמן ריצה אפשר לשנות דגל ל־`False`, ואז התא טוען את התוצאות מהקובץ במקום לחשב אותן. הקובץ חייב להיות באותה תיקייה שבה נמצאת המחברת, בלי תיקייה נוספת. התוצאות זהות בשתי הדרכים.
+הרצה מלאה של המחברת, כשכל הדגלים על `True`, לוקחת **כשעה לפחות**.
+
+כדי לחסוך זמן ריצה אפשר לשנות דגל ל־`False`, ואז התא טוען את התוצאות מהקובץ במקום לחשב אותן. הקובץ חייב להיות באותה תיקייה שבה נמצאת המחברת (ראו "חשוב" בטבלת הקבצים). התוצאות זהות בשתי הדרכים.
 
 **המלצה:** לשנות ל־`False` לפחות את הדגלים של פרקים 6 ו־7. אלה מודלי ביניים (ניסיונות קודמים של Elastic Net) שלא משמשים בהמשך העבודה, אלא רק להשוואה.
-
-> **TODO:** למדוד את זמן הריצה המלא כשכל הדגלים על `True`, ולכתוב אותו כאן. (החיפוש של ה־Random Forest לבדו לקח כ־8 דקות.)
 
 ## הרצת המודל על דאטה של test
 
@@ -96,7 +92,7 @@ pip install -r requirements.txt
 
 ### שלב 2: טעינת `model.pkl` וחיזוי
 
-`model.pkl` צריך להיות באותה תיקייה שממנה מריצים את הקוד.
+הקובץ `model.pkl` צריך להיות באותה תיקייה שממנה מריצים את הקוד.
 
 ```python
 import pickle
@@ -110,8 +106,8 @@ X = prepare_data(df_test)
 y_pred = model.predict(X)
 ```
 
-- `test.csv` הוא שם לדוגמה: מחליפים אותו בשם הקובץ של נהגי ה־test.
-- `y_pred` הוא מערך עם תחזית אחת בש"ח לכל נהג, באותו סדר כמו השורות בקובץ. אין בו ערכים שליליים, כי המודל חותך תחזיות שליליות ל־0.
+- השם `test.csv` הוא שם לדוגמה: מחליפים אותו בשם הקובץ של נהגי ה־test.
+- התוצאה `y_pred` היא מערך עם תחזית אחת בש"ח לכל נהג, באותו סדר כמו השורות בקובץ. אין בו ערכים שליליים, כי המודל חותך תחזיות שליליות ל־0.
 - אפשר לחזות גם לנהג בודד, למשל `model.predict(prepare_data(df_test.iloc[[0]]))`.
 
 ## תיאור המודל
@@ -120,17 +116,17 @@ y_pred = model.predict(X)
 
 **הערכה.** חלוקה קבועה של 80/20 ל־train/test (`random_state=42`). כל הכיוונונים נעשו ב־10-fold CV על ה־80%. ה־20% נבדקו פעם אחת בלבד, בסוף, לשני המודלים יחד.
 
-**7 פיצ'רים מהונדסים:** `license_to_age_ratio`, `log_vehicle_value`, `age_group`, `new_driver`, `young_sports`, `claims_rate`, `log_km`.
+**שבעה פיצ'רים מהונדסים:** `license_to_age_ratio`, `log_vehicle_value`, `age_group`, `new_driver`, `young_sports`, `claims_rate`, `log_km`.
 
-**Elastic Net (המודל המוגש, `model.pkl`).** ‏Elastic Net (‏`alpha=0.001`, ‏`l1_ratio=1.0`) עם 7 פיצ'רים מהונדסים, פולינום בדרגה 2 על 4 עמודות (`driver_age`, `annual_km_estimated`, `vehicle_value`, `prior_claims_5y`), וחיתוך תחזיות שליליות ל־0 (עלות תביעה לא יכולה להיות שלילית). בתוך ה־Pipeline: מילוי ערכים חסרים (חציון לעמודות מספריות, עם עמודת אינדיקטור שמסמנת שהערך חסר; הערך השכיח לעמודות קטגוריאליות), תקנון ו־One-Hot.
-CV RMSE: ‏6,491. ‏Test RMSE: ‏6,825. ‏R²: ‏0.242 ב־CV מול 0.243 ב־test.
+**מודל Elastic Net (המודל המוגש, `model.pkl`).** מודל Elastic Net עם `alpha=0.001` ו־`l1_ratio=1.0`, שבעת הפיצ'רים המהונדסים, פולינום בדרגה 2 על 4 עמודות (`driver_age`, `annual_km_estimated`, `vehicle_value`, `prior_claims_5y`), וחיתוך תחזיות שליליות ל־0 (עלות תביעה לא יכולה להיות שלילית). בתוך ה־Pipeline: מילוי ערכים חסרים (חציון לעמודות מספריות, עם עמודת אינדיקטור שמסמנת שהערך חסר; הערך השכיח לעמודות קטגוריאליות), תקנון ו־One-Hot.
 
-> **TODO (שאלה לדניאל):** ‏`l1_ratio=1.0` אומר שבפועל זו רגולריזציית L1 בלבד (כמו Lasso). להוסיף על זה משפט, כדי שהמרצה לא ישאל "למה לא Lasso"? בנוסף, `alpha=0.001` הוא הערך הקטן ביותר ברשת החיפוש, כדאי להיות מוכנים להסביר את זה בהגנה.
+תוצאות: ‏RMSE של 6,491 ב־CV ושל 6,825 ב־test; ‏R² של 0.242 ב־CV ושל 0.243 ב־test.
 
-**Random Forest (להשוואה).** ‏Random Forest עם 200 עצים ו־`min_samples_leaf=20`, שנבחר מעקומת מורכבות על הערכים {1, 5, 20, 60, 200, 500}. אותם פיצ'רים, אותה חלוקה ואותו CV כמו ב־Elastic Net. בתוך ה־Pipeline: אותו מילוי ערכים חסרים ו־One-Hot, בלי תקנון ובלי פולינום (עץ מפצל לפי סף, ולכן הסקאלה לא משנה לו).
-CV RMSE: ‏6,451. ‏Test RMSE: ‏6,723. ‏R²: ‏0.251 ב־CV מול 0.266 ב־test.
+**מודל Random Forest (להשוואה).** יער של 200 עצים עם `min_samples_leaf=20`, שנבחר מעקומת מורכבות על הערכים {1, 5, 20, 60, 200, 500}. אותם פיצ'רים, אותה חלוקה ואותו CV כמו ב־Elastic Net. בתוך ה־Pipeline: אותו מילוי ערכים חסרים ו־One-Hot, בלי תקנון ובלי פולינום (עץ מפצל לפי סף, ולכן הסקאלה לא משנה לו).
 
-ה־Random Forest מעט טוב יותר, אבל לפי ההנחיות מגישים את ה־Elastic Net כ־`model.pkl`.
+תוצאות: ‏RMSE של 6,451 ב־CV ושל 6,723 ב־test; ‏R² של 0.251 ב־CV ושל 0.266 ב־test.
+
+מודל ה־Random Forest מעט טוב יותר, אבל לפי ההנחיות מגישים את ה־Elastic Net כ־`model.pkl`.
 
 | מודל | CV RMSE | Test RMSE | CV MAE | Test MAE | CV R² | Test R² |
 |---|---|---|---|---|---|---|
